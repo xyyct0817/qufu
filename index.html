@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>曲阜孔庙游览指南 · 天下第一庙</title>
+<meta name="description" content="曲阜孔庙游览指南：历史沿革、空间布局与建筑打卡——大成殿、棂星门、圣时门、奎文阁、杏坛、碑林图文详解，附手绘平面图与实景照片。">
+<style>
+  :root{
+    --paper:#faf5ea;
+    --paper-soft:#f4eddc;
+    --card:#fffdf8;
+    --ink:#2f2820;
+    --ink-soft:#6a5f50;
+    --ink-faint:#a2957f;
+    --red:#c8412f;
+    --red-deep:#9e2f22;
+    --red-tint:#fdeee7;
+    --gold:#d9a441;
+    --gold-deep:#b9862e;
+    --green:#41705e;
+    --line:#ecdfc8;
+    --line-strong:#d8c69e;
+    --sans:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    --kai:"Kaiti SC","STKaiti","KaiTi","Noto Serif SC",serif;
+    --shadow:0 14px 34px rgba(96,66,36,.12);
+    --shadow-sm:0 5px 16px rgba(96,66,36,.08);
+    --radius:14px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);
+    font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:var(--kai);font-weight:500;line-height:1.4;margin:0;}
+  p{margin:0 0 16px;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  [id]{scroll-margin-top:80px;}
+  ::selection{background:rgba(200,65,47,.16);}
+
+  /* ---------- 顶栏 ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:60;background:rgba(255,253,248,.93);
+    border-bottom:1px solid var(--line);backdrop-filter:blur(10px);
+  }
+  .topbar-inner{
+    max-width:var(--max);margin:0 auto;padding:0 24px;height:70px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+  .seal{
+    width:42px;height:42px;display:grid;place-items:center;background:var(--red);
+    color:#fff7e8;border-radius:10px;font-family:var(--kai);font-size:14px;
+    line-height:1.15;text-align:center;letter-spacing:.02em;
+    box-shadow:0 4px 10px rgba(158,47,34,.28);
+  }
+  .brand-text .cn{display:block;font-family:var(--kai);font-size:20px;letter-spacing:.14em;line-height:1.35;}
+  .brand-text .en{display:block;font-family:Georgia,serif;font-size:8px;letter-spacing:.3em;color:var(--ink-faint);text-transform:uppercase;}
+  .nav{display:flex;align-items:center;gap:2px;}
+  .nav a{
+    font-family:var(--kai);font-size:15px;letter-spacing:.08em;color:var(--ink-soft);
+    padding:8px 13px;border-radius:999px;transition:color .2s,background .2s;
+  }
+  .nav a:hover{color:var(--red);background:rgba(200,65,47,.07);}
+  .menu-btn{display:none;width:42px;height:42px;padding:0;border:0;background:transparent;cursor:pointer;position:relative;}
+  .menu-btn span{position:absolute;left:10px;width:22px;height:1.6px;background:var(--ink);transition:transform .25s,opacity .2s;}
+  .menu-btn span:nth-child(1){top:14px;}
+  .menu-btn span:nth-child(2){top:20px;}
+  .menu-btn span:nth-child(3){top:26px;}
+  body.nav-open .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+  body.nav-open .menu-btn span:nth-child(2){opacity:0;}
+  body.nav-open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+  /* ---------- 首屏（实景照片） ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#fdf6e9;
+    background:#2c241b url(img/dachengdian.jpg) center 30%/cover no-repeat;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(30,22,14,.72) 0%,rgba(30,22,14,.36) 46%,rgba(30,22,14,.6) 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(100deg,rgba(30,22,14,.42) 6%,rgba(30,22,14,0) 58%);
+  }
+  .hero-inner{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:108px 24px 128px;}
+  .hero-eyebrow{
+    display:inline-block;font-size:12px;letter-spacing:.22em;color:#ffe6bd;
+    border:1px dashed rgba(255,226,175,.55);border-radius:999px;padding:7px 16px;
+    background:rgba(43,30,18,.28);backdrop-filter:blur(4px);
+  }
+  .hero h1{
+    font-size:clamp(46px,7vw,74px);letter-spacing:.14em;color:#fffaef;
+    margin:24px 0 12px;text-shadow:0 3px 24px rgba(0,0,0,.4);
+  }
+  .hero-sub{
+    font-family:var(--kai);font-size:clamp(16px,2vw,20px);letter-spacing:.24em;
+    color:#ffcf87;margin:0 0 26px;
+  }
+  .hero .desc{
+    max-width:620px;font-size:15px;line-height:2.05;color:rgba(255,248,234,.92);
+    text-shadow:0 1px 10px rgba(0,0,0,.35);
+  }
+  .hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 38px;}
+  .hero-badges span{
+    font-size:12px;letter-spacing:.12em;color:#fff3de;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+    border-radius:999px;padding:6px 13px;backdrop-filter:blur(6px);
+  }
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:760px;}
+  .hero-stat{
+    background:rgba(255,253,246,.14);border:1px solid rgba(255,255,255,.3);
+    border-radius:12px;padding:16px 18px;backdrop-filter:blur(8px);
+  }
+  .hero-stat b{display:block;font-family:var(--kai);font-size:26px;font-weight:500;color:#fffaf0;margin-bottom:2px;}
+  .hero-stat span{font-size:12px;letter-spacing:.1em;color:rgba(255,244,222,.82);}
+  .stamp{
+    position:absolute;right:7%;top:38%;z-index:2;width:150px;height:150px;
+    border:2px dashed rgba(255,231,190,.62);border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    transform:rotate(11deg);color:#ffe7c2;pointer-events:none;
+  }
+  .stamp::after{content:"";position:absolute;inset:9px;border:1px solid rgba(255,231,190,.35);border-radius:50%;}
+  .stamp div{font-family:var(--kai);font-size:21px;letter-spacing:.22em;text-indent:.22em;}
+  .stamp span{font-family:Georgia,serif;font-size:9px;letter-spacing:.2em;margin-top:8px;}
+
+  /* ---------- 通用区块 ---------- */
+  .section{padding:92px 0;}
+  .section.alt{background:var(--paper-soft);}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+  .sec-head{margin-bottom:48px;}
+  .titles{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .sec-num{
+    width:42px;height:42px;border-radius:12px;background:var(--red);color:#fff7e8;
+    display:grid;place-items:center;font-family:var(--kai);font-size:20px;
+    transform:rotate(-4deg);box-shadow:0 6px 14px rgba(158,47,34,.3);flex-shrink:0;
+  }
+  .sec-title{font-size:clamp(26px,3.4vw,34px);letter-spacing:.1em;}
+  .sec-en{font-family:Georgia,serif;font-size:11px;letter-spacing:.24em;color:var(--ink-faint);text-transform:uppercase;padding-top:9px;}
+  .titles::after{content:"";flex:1;height:0;border-top:1px dashed var(--line-strong);min-width:60px;}
+  .sec-lead{
+    margin:18px 0 0;font-size:15px;line-height:2;color:var(--ink-soft);
+    max-width:780px;padding-left:16px;border-left:3px solid var(--red);
+  }
+
+  /* ---------- 滚动渐显 ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
+
+  /* ---------- 历史沿革（行程卡片） ---------- */
+  .timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .tl-item{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 28px 22px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+  }
+  .tl-item::before{content:"";position:absolute;top:0;left:28px;width:46px;height:3px;border-radius:0 0 3px 3px;background:var(--gold);}
+  .tl-era{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+  .tl-era b{
+    font-family:var(--kai);font-weight:500;font-size:14px;letter-spacing:.14em;color:var(--red-deep);
+    background:var(--red-tint);border:1px solid rgba(200,65,47,.18);border-radius:999px;padding:3px 12px;
+  }
+  .tl-era span{font-family:Georgia,serif;font-size:11.5px;letter-spacing:.06em;color:var(--ink-faint);}
+  .tl-item h3{font-size:19px;letter-spacing:.06em;margin-bottom:10px;}
+  .tl-item p{font-size:14px;line-height:1.95;color:var(--ink-soft);margin:0;}
+  .tl-item strong{color:var(--red-deep);font-weight:600;}
+
+  /* ---------- 空间分布 ---------- */
+  .space-intro{display:grid;grid-template-columns:1.18fr .82fr;gap:34px;align-items:start;margin-bottom:38px;}
+  .prose p{font-size:15px;line-height:2.1;color:var(--ink-soft);}
+  .prose .drop::first-letter{font-family:var(--kai);font-size:46px;line-height:1;color:var(--red);float:left;margin:8px 12px 0 0;}
+  .space-facts{
+    list-style:none;margin:0;padding:6px 26px;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  }
+  .space-facts li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px dashed var(--line-strong);}
+  .space-facts li:last-child{border-bottom:0;}
+  .space-facts span{font-size:13px;color:var(--ink-faint);letter-spacing:.06em;flex-shrink:0;}
+  .space-facts b{font-family:var(--kai);font-size:16px;font-weight:500;color:var(--ink);text-align:right;}
+  .map-photo{
+    margin:0 0 26px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;
+  }
+  .map-photo .ph{border-radius:8px;overflow:hidden;}
+  .map-photo img{width:100%;}
+  .map-photo figcaption{display:flex;align-items:baseline;gap:14px;padding:14px 6px 4px;flex-wrap:wrap;}
+  .map-photo figcaption b{font-family:var(--kai);font-size:16.5px;font-weight:500;color:var(--red-deep);letter-spacing:.08em;}
+  .map-photo figcaption span{font-size:12.5px;color:var(--ink-faint);letter-spacing:.04em;}
+  .layout-note{
+    background:#fff7e0;border:1px dashed #e3c36b;border-radius:12px;
+    padding:24px 28px;box-shadow:var(--shadow-sm);transform:rotate(-.4deg);
+  }
+  .layout-note p{font-size:14px;line-height:2;color:var(--ink-soft);}
+  .layout-note b{color:var(--red-deep);}
+
+  /* ---------- 主要建筑（照片手账） ---------- */
+  .building{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:start;padding:64px 0;border-top:1px dashed var(--line-strong);}
+  .building:first-of-type{border-top:0;padding-top:8px;}
+  .building:nth-child(even) .building-fig{order:2;}
+  .building:nth-child(even) .building-text{order:1;}
+  .building-fig{position:sticky;top:92px;}
+  .photo-card{
+    margin:0;background:#fff;padding:12px 12px 14px;border-radius:12px;
+    box-shadow:0 18px 40px rgba(96,66,36,.18);position:relative;
+    transform:rotate(.7deg);transition:transform .35s,box-shadow .35s;
+  }
+  .building:nth-child(even) .photo-card{transform:rotate(-.7deg);}
+  .photo-card:hover{transform:rotate(0) translateY(-5px);box-shadow:0 24px 48px rgba(96,66,36,.22);}
+  .photo-card::before{
+    content:"";position:absolute;top:-13px;left:50%;width:98px;height:27px;
+    transform:translateX(-50%) rotate(-2deg);background:rgba(217,164,65,.42);
+    border-radius:3px;box-shadow:0 2px 5px rgba(96,66,36,.12);
+  }
+  .photo-wrap{border-radius:8px;overflow:hidden;aspect-ratio:4/3;background:#efe6d2;}
+  .photo-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
+  .photo-card:hover .photo-wrap img{transform:scale(1.045);}
+  .photo-card figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px 2px;}
+  .photo-card figcaption i{
+    font-style:normal;font-family:var(--kai);font-size:11px;letter-spacing:.14em;
+    color:#fff;background:var(--red);border-radius:999px;padding:4px 11px;flex-shrink:0;
+  }
+  .photo-card figcaption span{font-family:var(--kai);font-size:13.5px;color:var(--ink-soft);letter-spacing:.05em;text-align:right;}
+  .building-text .tag{
+    display:inline-block;font-size:11.5px;letter-spacing:.2em;color:var(--red-deep);
+    background:var(--red-tint);border:1px solid rgba(200,65,47,.22);
+    border-radius:999px;padding:5px 13px 4px;margin-bottom:16px;
+  }
+  .building-text h3{font-size:clamp(27px,3.4vw,36px);letter-spacing:.08em;margin-bottom:6px;}
+  .building-text .en{font-family:Georgia,serif;font-size:10px;letter-spacing:.26em;color:var(--ink-faint);text-transform:uppercase;margin-bottom:18px;}
+  .building-text p{font-size:15px;line-height:2.05;color:var(--ink-soft);}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;}
+  .chips span{font-size:12.5px;color:var(--ink-soft);background:#fbf2e0;border:1px solid #f0e0bd;border-radius:999px;padding:6px 13px;}
+  .chips span b{font-family:var(--kai);color:var(--red-deep);font-weight:500;}
+
+  /* ---------- 术语与意义 ---------- */
+  .terms{margin-top:26px;background:#fdf9ef;border:1px solid #efe3c6;border-radius:12px;padding:20px 24px 10px;}
+  .terms-title{
+    display:flex;align-items:center;gap:8px;font-family:var(--kai);font-size:12px;
+    letter-spacing:.3em;color:var(--red-deep);margin-bottom:6px;
+  }
+  .terms-title::before{content:"";width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;}
+  .term{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:12px 0;border-bottom:1px dashed #ead9b4;}
+  .term:last-of-type{border-bottom:0;}
+  .term b{font-family:var(--kai);font-size:14px;font-weight:500;letter-spacing:.04em;color:var(--ink);line-height:1.8;}
+  .term span{font-size:13px;line-height:1.85;color:var(--ink-soft);}
+  .meaning{
+    margin-top:22px;background:var(--red-tint);border:1px solid rgba(200,65,47,.14);
+    border-left:3px solid var(--red);border-radius:8px 12px 12px 8px;
+    padding:18px 22px;font-size:14px;line-height:2;color:var(--ink-soft);
+  }
+  .meaning b{font-family:var(--kai);font-weight:500;letter-spacing:.16em;color:var(--red-deep);display:block;margin-bottom:6px;font-size:13px;}
+
+  /* ---------- 保护措施 ---------- */
+  .protect-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .protect{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);padding:26px 24px 22px;border-top:3px solid var(--gold);
+  }
+  .protect:nth-of-type(1){border-top-color:var(--red);}
+  .protect:nth-of-type(2){border-top-color:#8fa6c4;}
+  .protect:nth-of-type(3){border-top-color:var(--gold);}
+  .protect:nth-of-type(4){border-top-color:var(--green);}
+  .mark{
+    width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    font-family:var(--kai);font-size:20px;color:#fff;background:var(--red);
+    margin-bottom:14px;box-shadow:0 5px 12px rgba(158,47,34,.25);
+  }
+  .protect:nth-of-type(2) .mark{background:#7d97b8;box-shadow:0 5px 12px rgba(90,110,140,.25);}
+  .protect:nth-of-type(3) .mark{background:var(--gold);box-shadow:0 5px 12px rgba(185,134,46,.25);}
+  .protect:nth-of-type(4) .mark{background:var(--green);box-shadow:0 5px 12px rgba(65,112,94,.25);}
+  .year{font-family:Georgia,serif;font-size:13px;letter-spacing:.08em;color:var(--ink-faint);}
+  .protect h3{font-size:18.5px;letter-spacing:.06em;margin:8px 0 10px;}
+  .protect p{font-size:13.5px;line-height:1.95;color:var(--ink-soft);margin:0;}
+
+  /* ---------- 作用价值 ---------- */
+  .value-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  .value{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);padding:28px 30px 24px;position:relative;
+    transition:transform .28s,box-shadow .28s;
+  }
+  .value:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+  .value::after{
+    content:"";position:absolute;left:30px;bottom:0;width:40px;height:3px;
+    border-radius:3px 3px 0 0;background:var(--red);opacity:0;transition:opacity .25s;
+  }
+  .value:hover::after{opacity:1;}
+  .value .num{font-family:Georgia,serif;font-size:11px;letter-spacing:.24em;color:var(--gold-deep);}
+  .value h3{font-size:20px;letter-spacing:.08em;margin:10px 0 12px;}
+  .value p{font-size:14px;line-height:2;color:var(--ink-soft);margin:0;}
+
+  /* ---------- 页脚 ---------- */
+  .footer{background:#2c241b;color:rgba(250,243,228,.55);padding:54px 0 46px;position:relative;overflow:hidden;}
+  .footer-inner{max-width:var(--max);margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end;position:relative;z-index:1;}
+  .footer .f-brand{font-family:var(--kai);font-size:22px;letter-spacing:.22em;color:#f0dcae;margin-bottom:6px;}
+  .footer p{font-size:11.5px;line-height:1.9;margin:0;letter-spacing:.05em;}
+  .footer .f-note{text-align:right;}
+  .footer::after{
+    content:"曲阜 · 孔庙";position:absolute;right:-20px;bottom:-46px;font-family:var(--kai);
+    font-size:150px;color:rgba(240,220,174,.05);line-height:1;letter-spacing:.1em;pointer-events:none;
+  }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:960px){
+    .nav{
+      position:absolute;top:70px;left:0;right:0;background:#fffdf6;
+      border-bottom:1px solid var(--line);display:none;flex-direction:column;
+      padding:8px 24px 16px;box-shadow:0 18px 30px rgba(96,66,36,.14);
+    }
+    body.nav-open .nav{display:flex;}
+    .nav a{padding:14px 6px;border-bottom:1px dashed var(--line);border-radius:0;font-size:17px;}
+    .nav a:last-child{border-bottom:0;}
+    .menu-btn{display:block;}
+    .stamp{display:none;}
+    .hero-inner{padding:96px 24px 110px;}
+    .hero-stats{grid-template-columns:repeat(2,1fr);max-width:480px;}
+    .titles::after{display:none;}
+    .timeline{grid-template-columns:1fr;}
+    .space-intro{grid-template-columns:1fr;gap:28px;}
+    .building{grid-template-columns:1fr;gap:30px;padding:52px 0;}
+    .building-fig{position:static;}
+    .building:nth-child(even) .building-fig{order:0;}
+    .building:nth-child(even) .building-text{order:0;}
+    .protect-grid{grid-template-columns:repeat(2,1fr);}
+    .value-grid{grid-template-columns:1fr;}
+    .section{padding:76px 0;}
+  }
+  @media (max-width:720px){
+    .hero-inner{padding:84px 20px 96px;}
+    .hero .desc{font-size:14px;}
+    .section{padding:64px 0;}
+    .sec-lead{font-size:14px;}
+    .building{padding:42px 0;}
+    .building-text p{font-size:14.5px;}
+    .photo-card,.building:nth-child(even) .photo-card{transform:none;}
+    .term{grid-template-columns:84px 1fr;gap:10px;}
+    .term span{font-size:12.5px;}
+    .protect-grid{grid-template-columns:1fr;}
+    .map-photo{padding:10px;}
+    .layout-note{padding:20px 20px;}
+    .footer-inner{flex-direction:column;align-items:flex-start;}
+    .footer .f-note{text-align:left;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="曲阜孔庙首页">
+      <span class="seal">孔<br>庙</span>
+      <span class="brand-text">
+        <span class="cn">曲阜孔庙</span>
+        <span class="en">Temple of Confucius · Qufu</span>
+      </span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#history">历史沿革</a>
+      <a href="#layout">空间分布</a>
+      <a href="#buildings">主要建筑</a>
+      <a href="#protection">保护措施</a>
+      <a href="#value">作用价值</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="展开导航" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ 首屏 ============ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">山东 · 曲阜 · 世界文化遗产</div>
+      <h1>曲阜孔庙</h1>
+      <p class="hero-sub">天下第一庙 · 一座写给孔子的建筑史诗</p>
+      <p class="desc">
+        自公元前四七八年鲁哀公因孔子故宅立庙，两千五百余年间，这里由三间旧宅扩展为九进院落、
+        三路并峙的宏大庙宇。黄瓦重檐之下，是历代王朝对一位思想家的最高敬意，也是中华礼乐文明
+        最完整的空间见证。
+      </p>
+      <div class="hero-badges">
+        <span>世界文化遗产</span><span>全国重点文物保护单位</span><span>曲阜三孔 · 5A 级景区</span>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>前478</b><span>因宅立庙</span></div>
+        <div class="hero-stat"><b>14万㎡</b><span>占地面积</span></div>
+        <div class="hero-stat"><b>九进</b><span>院落纵深</span></div>
+        <div class="hero-stat"><b>1994</b><span>列入世界遗产</span></div>
+      </div>
+    </div>
+    <div class="stamp" aria-hidden="true">
+      <div>曲阜孔庙</div>
+      <span>QUFU · EST. 478 BC</span>
+    </div>
+  </section>
+
+  <!-- ============ 历史沿革 ============ -->
+  <section class="section" id="history">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="titles">
+          <span class="sec-num">壹</span>
+          <h2 class="sec-title">历史沿革</h2>
+          <span class="sec-en">History</span>
+        </div>
+        <p class="sec-lead">从先秦故宅三间，到明清九进院落；从私家祭祀，到国家典礼——孔庙的每一次扩建，都是一次时代对儒学的加冕。</p>
+      </div>
+
+      <ol class="timeline">
+        <li class="tl-item reveal">
+          <div class="tl-era"><b>先秦</b><span>前478</span></div>
+          <h3>因宅立庙，岁时奉祀</h3>
+          <p>孔子去世次年，鲁哀公命以孔子故宅三间为庙，藏其衣冠琴书，<strong>“岁时奉祀”</strong>。这是中国孔庙之始，也是曲阜孔庙两千年香火的起点。</p>
+        </li>
+        <li class="tl-item reveal">
+          <div class="tl-era"><b>汉代</b><span>前195 · 153</span></div>
+          <h3>帝王亲祭，庙制初立</h3>
+          <p>汉高祖十二年，刘邦过鲁，<strong>以太牢祀孔子</strong>，开历代帝王祭孔先河。东汉桓帝永兴元年重修庙宇、置百石卒史守庙。自汉武帝“独尊儒术”，孔子地位日益隆崇。</p>
+        </li>
+        <li class="tl-item reveal">
+          <div class="tl-era"><b>唐代</b><span>630</span></div>
+          <h3>诏令州县，庙学合一</h3>
+          <p>唐贞观四年，太宗诏令州县学皆立孔庙，<strong>“庙学合一”</strong>制度推向全国。曲阜本庙随之扩建，祭孔由地方祀典升为国家典礼。</p>
+        </li>
+        <li class="tl-item reveal">
+          <div class="tl-era"><b>宋代</b><span>1008 · 1018</span></div>
+          <h3>追谥至圣，规制大备</h3>
+          <p>大中祥符元年，宋真宗追谥孔子为<strong>“至圣文宣王”</strong>；天禧二年始建奎文阁。此后庙宇屡加扩建，殿庑门坊渐成定制。</p>
+        </li>
+        <li class="tl-item reveal">
+          <div class="tl-era"><b>金元</b><span>12—14世纪</span></div>
+          <h3>绵延修葺，香火不绝</h3>
+          <p>金代重修殿庑，元代加封孔子为<strong>“大成至圣文宣王”</strong>。虽政权更迭，尊孔崇儒的庙制却被完整延续，成为南北共享的文化秩序。</p>
+        </li>
+        <li class="tl-item reveal">
+          <div class="tl-era"><b>明代</b><span>1499 · 1504</span></div>
+          <h3>雷火重光，奠定今制</h3>
+          <p>弘治十二年，雷火焚毁大成殿等主要建筑；弘治十七年重建，形成黄瓦重檐、面阔九间、进深五间的<strong>今日规模与格局</strong>。</p>
+        </li>
+        <li class="tl-item reveal">
+          <div class="tl-era"><b>清代</b><span>1724 · 1730 · 1754</span></div>
+          <h3>鼎盛定型，御笔留芳</h3>
+          <p>雍正二年再遭雷火，雍正八年大修；乾隆十九年建棂星门。乾隆帝多次亲临祭孔，题匾立碑，孔庙建筑群臻于完备，即今所见之盛。</p>
+        </li>
+        <li class="tl-item reveal">
+          <div class="tl-era"><b>近现代</b><span>1961 · 1994 · 2025</span></div>
+          <h3>从国保到世界遗产</h3>
+          <p>1961年，曲阜孔庙被列为<strong>第一批全国重点文物保护单位</strong>；1994年与孔林、孔府共同列入《世界遗产名录》；2025年，“曲阜孔庙、孔林和孔府·古树群”入选首批“国保单位·古树名木”协同保护名录。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 空间分布 ============ -->
+  <section class="section alt" id="layout">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="titles">
+          <span class="sec-num">贰</span>
+          <h2 class="sec-title">空间分布</h2>
+          <span class="sec-en">Spatial Layout</span>
+        </div>
+        <p class="sec-lead">一条中轴，九进院落，三路并行。每一道门、每一重院，都是礼制秩序在土地上的投影。</p>
+      </div>
+
+      <div class="space-intro">
+        <div class="prose reveal">
+          <p class="drop">孔庙平面呈长方形，占地14万平方米，南北长约0.7公里。整组建筑沿一条南北中轴线展开，左右对称，布局严谨，共有九进院落。</p>
+          <p>前导序列自南向北依次为棂星门、圣时门、弘道门、大中门、同文门、奎文阁、十三御碑亭。自大圣门起，建筑分为三路：中路为大成门、杏坛、大成殿、寝殿、圣迹殿及两庑，是祭祀孔子以及先儒、先贤的场所；东路为崇圣门、诗礼堂、故井、鲁壁、崇圣祠、家庙等，多为祭祀孔子上五代祖先之处；西路为启圣门、金丝堂、启圣王殿、寝殿等，是祭祀孔子父母的地方。</p>
+        </div>
+        <ul class="space-facts reveal">
+          <li><span>占地面积</span><b>约 14 万平方米</b></li>
+          <li><span>南北长度</span><b>约 0.7 公里</b></li>
+          <li><span>院落进数</span><b>九进</b></li>
+          <li><span>主体格局</span><b>中轴对称 · 三路并行</b></li>
+          <li><span>核心建筑</span><b>大成殿</b></li>
+        </ul>
+      </div>
+
+      <figure class="map-photo reveal">
+        <div class="ph"><img src="img/pingtuman.webp" alt="曲阜孔庙手绘平面长卷图：自南向北九进院落，棂星门至圣迹殿沿中轴排布，东西两路并行" loading="lazy"></div>
+        <figcaption>
+          <b>孔庙平面图</b>
+          <span>自南向北 · 九进院落 · 三路布局｜手绘示意，上北下南</span>
+        </figcaption>
+      </figure><div class="layout-note reveal">
+        <p style="margin:0">孔庙建筑空间还存在着一整套礼的制约，建筑空间渗透着浓厚的伦理特性。唐宋时期，孔庙建筑单体已经高度程式化，组群规划布局也基本成为定制。孔庙建筑空间布局遵循传统建筑思想，不仅要满足祭祀孔子的使用要求，而且严守繁缛的礼制规范和等级制度，使孔庙不再是简单平常的学习空间，更具有了特殊场所精神的<b>“复合”空间</b>。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 主要建筑 ============ -->
+  <section class="section" id="buildings">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="titles">
+          <span class="sec-num">叁</span>
+          <h2 class="sec-title">主要建筑</h2>
+          <span class="sec-en">Architecture</span>
+        </div>
+        <p class="sec-lead">黄瓦、红墙、白石栏；重檐、斗拱、御碑亭。六座建筑，六种尺度，共同构成祭孔的完整叙事。</p>
+      </div>
+
+      <!-- 大成殿 -->
+      <article class="building reveal">
+        <div class="building-fig">
+          <figure class="photo-card">
+            <div class="photo-wrap"><img src="img/dachengdian.jpg" alt="大成殿实景：重檐九脊黄琉璃瓦顶，前廊立深浮雕云龙石柱" loading="lazy"></div>
+            <figcaption><i>打卡 01</i><span>大成殿 · 重檐九脊，龙柱擎天</span></figcaption>
+          </figure>
+        </div>
+        <div class="building-text">
+          <span class="tag">中路 · 主体建筑</span>
+          <h3>大成殿</h3>
+          <div class="en">Hall of Great Perfection</div>
+          <p>大成殿是孔庙的主体建筑，面阔九间，进深五间，高32米，长54米，深34米。重檐九脊，黄瓦飞彩，斗拱交错，雕梁画栋，周环回廊，巍峨壮丽。</p>
+          <p>擎檐有石柱二十八根，高5.98米，直径达0.81米。两山及后檐的十八根柱子浅雕云龙纹，每柱有七十二团龙；前檐十柱深浮雕云龙纹，每柱二龙对翔、盘绕升腾，似脱壁欲出，精美绝伦。殿内高悬“万世师表”等十方巨匾、三副楹联，均为清乾隆帝手书。殿正中供奉孔子塑像，七十二弟子及儒家历代先贤塑像分侍左右。</p>
+          <p>历朝历代皇帝的重大祭孔活动都在此举行。殿下是巨型须弥座石台基，高2米，占地1836平方米；殿前露台轩敞，旧时祭孔的“八佾舞”即在此上演。</p>
+          <p>从建筑等级看，大成殿采用重檐歇山顶、黄琉璃瓦、面阔九间、进深五间，并以二十八根整石龙柱擎檐，规格直逼皇家宫殿。“九五”之数、黄瓦之色、龙纹之饰，在古代都是皇权与最高礼制的符号，却被用于一位思想家之庙——这意味着在帝制中国，孔子被尊为“素王”，其道统与帝王治统并列。</p>
+          <div class="chips">
+            <span>面阔 <b>九间</b></span><span>进深 <b>五间</b></span><span>高 <b>32 米</b></span>
+            <span>石柱 <b>28 根</b></span><span>台基 <b>1836 ㎡</b></span>
+          </div>
+          <div class="terms">
+            <span class="terms-title">术语释义</span>
+            <div class="term"><b>面阔 · 进深</b><span>面阔是建筑正面相邻两柱间的距离（开间），九间为最高等级；进深是纵深方向的间数，五间与九间合为“九五”，对应《易经》中至尊的乾卦之数。</span></div>
+            <div class="term"><b>重檐九脊</b><span>两层屋檐、九条屋脊：一条正脊、四条垂脊、四条戗脊，即“重檐歇山顶”，等级仅次于皇家最高规格的庑殿顶。</span></div>
+            <div class="term"><b>斗拱</b><span>柱顶层层挑出的木构件，把屋檐重量分散到立柱上，出挑越深、层数越多，建筑等级越高，也是中国木构建筑独有的“弹簧”结构。</span></div>
+            <div class="term"><b>须弥座</b><span>源自佛座的层叠台基，上下枋、束腰层次分明，既稳固又庄严。大成殿台基高2米，占地1836平方米。</span></div>
+            <div class="term"><b>八佾舞</b><span>“佾”是乐舞的行列。八佾为八行八列、共64人，本为天子之礼；祭孔用八佾，是把孔子祭祀提升到帝王规格的直接体现。</span></div>
+            <div class="term"><b>万世师表</b><span>匾文意为“万代永远的师表”，是历代帝王对孔子教育地位的最高评价，与“斯文在兹”“与天地参”等匾额共同构成殿内礼制语境。</span></div>
+          </div>
+          <div class="meaning">
+            <b>建筑意义</b>
+            大成殿不只是“最大的房子”，而是一套用尺度、色彩、数字和装饰写成的礼制宣言。九间五进宣示至尊，黄瓦龙柱借用皇权符号，八佾舞把祭祀变成国家仪式。正因如此，祭孔才不只是纪念一位教师，而是王朝确认自身合法性与文化正统的方式。
+          </div>
+        </div>
+      </article>
+
+      <!-- 棂星门 -->
+      <article class="building reveal">
+        <div class="building-fig">
+          <figure class="photo-card">
+            <div class="photo-wrap"><img src="img/lingxingmen.jpg" alt="棂星门实景：四柱三门石坊，柱顶立天将石像" loading="lazy"></div>
+            <figcaption><i>打卡 02</i><span>棂星门 · 文星之门，四柱冲天</span></figcaption>
+          </figure>
+        </div>
+        <div class="building-text">
+          <span class="tag">前导 · 孔庙大门</span>
+          <h3>棂星门</h3>
+          <div class="en">Lingxing Gate</div>
+          <p>棂星门是孔庙的大门。古代传说棂星是天上的文星，以此命名寓有国家人才辈出之意，因此古代帝王祭天时首先祭棂星，祭祀孔子规格也如同祭天。</p>
+          <p>棂星门建于清乾隆十九年（1754年），六楹四柱，铁梁石柱，柱的顶端屹立着四尊天将石像，威风凛凛。柱下石鼓抱夹，使建筑风格稳重端庄。</p>
+          <p>作为孔庙的第一道大门，棂星门承担的是“阈限”功能：跨过这道门，参观者便从世俗街市进入祭祀圣域。把门命名为天上的文星，又把祭孔与祭天相提并论，实际上是在踏入庙门之前，先完成一次身份与心境的转换。</p>
+          <div class="chips">
+            <span>建于 <b>1754 年</b></span><span>形制 <b>六楹四柱</b></span><span>柱顶 <b>四天将</b></span>
+          </div>
+          <div class="terms">
+            <span class="terms-title">术语释义</span>
+            <div class="term"><b>棂星</b><span>即天田星，古人视其为文星，主文运与人才。帝王祭天时先祭棂星，孔庙以之名门，表示祭孔之礼等同祭天。</span></div>
+            <div class="term"><b>六楹四柱</b><span>“楹”指立柱。四根石柱撑起三个门洞，上承铁梁，形成牌楼式大门；古籍以“六楹四柱”形容其门制，强调规格而非简单计数。</span></div>
+            <div class="term"><b>铁梁石柱</b><span>横梁用铁、立柱用石，刚柔相济。石柱耐风雨，铁梁抗拉弯，是清代石作与金作结合的产物。</span></div>
+            <div class="term"><b>天将石像</b><span>柱顶四尊石雕武士，象征镇守文庙、护佑斯文，也让单色的石构门楼获得向上生长的轮廓。</span></div>
+            <div class="term"><b>石鼓抱夹</b><span>柱脚两侧以抱鼓石夹持柱身，既起结构稳定作用，又以圆鼓造型增加稳重端庄的视觉效果。</span></div>
+          </div>
+          <div class="meaning">
+            <b>建筑意义</b>
+            棂星门是整条祭祀序列的“序曲”。它用文星之名抬高祭祀对象，用天将之威划出神圣边界，用石与铁的质感预示庙内的庄重。门本身不高，却决定了此后九进院落全部的空间语气。
+          </div>
+        </div>
+      </article>
+
+      <!-- 圣时门 -->
+      <article class="building reveal">
+        <div class="building-fig">
+          <figure class="photo-card">
+            <div class="photo-wrap"><img src="img/shengshimen.jpg" alt="圣时门实景：三间门洞，绿琉璃瓦城门式大门" loading="lazy"></div>
+            <figcaption><i>打卡 03</i><span>圣时门 · 圣之时者也</span></figcaption>
+          </figure>
+        </div>
+        <div class="building-text">
+          <span class="tag">前导 · 第二道门</span>
+          <h3>圣时门</h3>
+          <div class="en">Shengshi Gate</div>
+          <p>二门又名圣时门，形同城门，有三间门洞，前后石陛御道有明代的浮雕二龙戏珠，图中的游龙翻江倒海、喷云吐雾，气势不凡。</p>
+          <p>圣时门建于明代，飞檐斗拱，顶为绿琉璃瓦。门前的汉白玉坊名“太和元气坊”，坊名盛赞孔子如同天地一般，无所不包。门的东西两侧各立有一座木坊，两坊形制相同，上置牌楼，三间四柱，斗拱密集，檐翼起翘，柱上透雕石狮、天禄像，造型古朴。</p>
+          <p>“圣时”二字出自《孟子·万章下》：“孔子，圣之时者也。”孟子把伯夷、伊尹、柳下惠、孔子四位圣人相比较，认为孔子能因时制宜、集古圣之大成。以“圣时”命名第二道门，是在进入主殿之前，先给出对孔子的总体历史评价。</p>
+          <div class="chips">
+            <span>门洞 <b>三间</b></span><span>屋顶 <b>绿琉璃瓦</b></span><span>御道 <b>二龙戏珠</b></span>
+          </div>
+          <div class="terms">
+            <span class="terms-title">术语释义</span>
+            <div class="term"><b>圣时</b><span>语出《孟子》，赞孔子为“圣之时者”，即能顺应时势、兼采众长而集大成的圣人，是儒家对孔子最经典的定位之一。</span></div>
+            <div class="term"><b>三间门洞</b><span>正面开三个券门，中门为神御与帝王专用，左右门供官员、随从通行，是典型的城门式门制。</span></div>
+            <div class="term"><b>绿琉璃瓦</b><span>琉璃瓦以黄色最尊，绿色次之。大成殿用黄瓦，门楼用绿瓦，色彩本身即是一套可见的等级秩序。</span></div>
+            <div class="term"><b>太和元气</b><span>“太和”指阴阳会合、天地和谐；“元气”指化生万物的本原之气。坊名把孔子之道比作充盈天地的元气，无所不包、无所不至。</span></div>
+            <div class="term"><b>御道石陛</b><span>门前后以石阶构成御道，浮雕二龙戏珠。御道是神御与帝王通行的礼仪通道，普通人只能绕行两侧。</span></div>
+            <div class="term"><b>斗拱 · 飞檐</b><span>斗拱承托深远的出檐，檐角向上起翘。这样做既利于排水与采光，也在视觉上减轻屋顶的沉重感，形成中国建筑特有的飞扬轮廓。</span></div>
+          </div>
+          <div class="meaning">
+            <b>建筑意义</b>
+            圣时门把一句思想史评价刻进了建筑名称。门前的太和元气坊、门内的三券门洞、脚下的二龙御道，共同构成一条“评价—净化—引导”的前导路径：人还未见到孔子像，敬意已被空间层层唤起。
+          </div>
+        </div>
+      </article>
+
+      <!-- 奎文阁 -->
+      <article class="building reveal">
+        <div class="building-fig">
+          <figure class="photo-card">
+            <div class="photo-wrap"><img src="img/kuiwenge.webp" alt="奎文阁实景：三重飞檐的木结构藏书楼阁" loading="lazy"></div>
+            <figcaption><i>打卡 04</i><span>奎文阁 · 三重飞檐，藏书万卷</span></figcaption>
+          </figure>
+        </div>
+        <div class="building-text">
+          <span class="tag">中路 · 藏书楼阁</span>
+          <h3>奎文阁</h3>
+          <div class="en">Kuiwen Pavilion</div>
+          <p>奎文阁位于孔庙中部，是藏书的一座楼阁。中国古代以奎星为二十八宿之一，主文章。阁始建于宋天禧二年（1018年），明成化十九年（1483年）改建。</p>
+          <p>奎文阁三重飞檐，四层斗拱，面阔七间，进深五间，长30米，宽17.62米，高23.35米。阁内二层，中间夹有暗层，结构独特，工艺奇巧。上层专藏历代帝王御赐的经书、墨迹，明清两代曾专设奎文阁七品典籍官一员管理；暗层专藏经板；下层专藏历代帝王祭孔时所需的香帛之物。</p>
+          <p>把藏书楼放在孔庙中轴线的正中，是一个意味深长的安排：祭祀的中心是孔子，而奎文阁守护的是使孔子成为“万世师表”的文本。它让“道”不只存在于塑像与仪式中，也存在于可以翻阅、可以传抄、可以重刻的经书里。</p>
+          <div class="chips">
+            <span>始建 <b>1018 年</b></span><span>高 <b>23.35 米</b></span><span>面阔 <b>七间</b></span><span>结构 <b>二层夹暗层</b></span>
+          </div>
+          <div class="terms">
+            <span class="terms-title">术语释义</span>
+            <div class="term"><b>奎星</b><span>二十八宿之一，位于西方白虎七宿之首。古人认为奎宿主文章、文运，后世科举文化中的“魁星点斗”即由此演化。</span></div>
+            <div class="term"><b>三重飞檐</b><span>三层屋檐层层出挑，形成向上收分的轮廓。每层檐下都设斗拱，共四层斗拱，承托出深远的檐口。</span></div>
+            <div class="term"><b>暗层</b><span>上下两层之间加设的夹层，从外面看不见。它可防潮、隔热、增加结构刚度，是古代藏书楼常用的“隐形技术”。</span></div>
+            <div class="term"><b>经板</b><span>雕刻儒家经典的书版，用于刷墨印书。把经板藏于暗层，既避光防潮，也便于随时补印。</span></div>
+            <div class="term"><b>典籍官</b><span>明清两代专设奎文阁七品典籍官，负责清点、保管帝王御赐书籍与墨迹，是孔庙中少见的常设文官职位。</span></div>
+            <div class="term"><b>香帛</b><span>祭祀所用的香烛与丝帛。下层储藏祭孔香帛，使藏书楼同时承担祭祀物资库的功能，体现“庙”与“学”的合一。</span></div>
+          </div>
+          <div class="meaning">
+            <b>建筑意义</b>
+            奎文阁是孔庙的“知识心脏”。它用高耸的三重檐宣示文教的尊崇，又用暗层、经板、典籍官等具体安排，把“尊文”落实为可操作的藏书制度。建筑在这里不只是容器，更是文化传承的技术方案。
+          </div>
+        </div>
+      </article>
+
+      <!-- 杏坛 -->
+      <article class="building reveal">
+        <div class="building-fig">
+          <figure class="photo-card">
+            <div class="photo-wrap"><img src="img/xingtan.jpg" alt="杏坛实景：重檐方亭立于杏树环抱之中" loading="lazy"></div>
+            <figcaption><i>打卡 05</i><span>杏坛 · 十字结脊，弦歌不辍</span></figcaption>
+          </figure>
+        </div>
+        <div class="building-text">
+          <span class="tag">中路 · 讲学纪念</span>
+          <h3>杏坛</h3>
+          <div class="en">Apricot Altar</div>
+          <p>孔庙的杏坛相传是孔子讲学之所，位于大成殿前的院落正中。北宋天圣二年（1024年）在此建坛，坛周围环植杏树，命名为杏坛，以纪念孔子杏坛讲学的历史故事。</p>
+          <p>金代又在坛上建亭，大学士党怀英篆书的“杏坛”二字石碑立在亭上；明隆庆三年（1569年）重修，即今日杏坛。杏坛是一座方亭，重檐，四面歇山顶，十字结脊，黄瓦飞檐二层，双重斗拱。曾有诗人以妙句描绘杏坛景色：“独有杏坛春意早，年年花发旧时红。”亭的四周杏树繁茂。</p>
+          <p>杏坛的特殊之处在于：它纪念的不是一次祭祀，而是一种教学场景。坛上本无建筑，只有环植的杏树；后世加亭、立碑、覆瓦，才把一个关于“讲学”的记忆固定为建筑。因此，它既是孔庙中最“轻”的建筑，也是最接近教育本义的一处空间。</p>
+          <div class="chips">
+            <span>建坛 <b>1024 年</b></span><span>重修 <b>1569 年</b></span><span>形制 <b>重檐方亭</b></span><span>篆碑 <b>党怀英</b></span>
+          </div>
+          <div class="terms">
+            <span class="terms-title">术语释义</span>
+            <div class="term"><b>杏坛</b><span>相传为孔子讲学之处。《庄子·渔父》有“孔子游乎缁帷之林，休坐乎杏坛之上”之语，后世遂以“杏坛”代指讲学之所与教育圣地。</span></div>
+            <div class="term"><b>十字结脊</b><span>方形屋顶的两条正脊在中心十字相交，交点置宝顶。它使四面坡的方亭在任何一个方向看都有完整的屋脊轮廓。</span></div>
+            <div class="term"><b>歇山顶</b><span>由一条正脊、四条垂脊、四条戗脊组成，共九条脊，故又称“九脊顶”，是等级较高、造型丰富的屋顶形式。</span></div>
+            <div class="term"><b>重檐 · 斗拱</b><span>重檐指上下两层屋檐；双重斗拱层层出挑承托屋檐，使方亭在体量不大的情况下仍显得庄重而舒展。</span></div>
+            <div class="term"><b>篆书碑</b><span>金代大学士党怀英以篆书题写“杏坛”二字并刻石立于亭中，篆书古朴，是亭内最重要的金石文物之一。</span></div>
+          </div>
+          <div class="meaning">
+            <b>建筑意义</b>
+            杏坛把“教育”从抽象理念还原为一个具体场景：一棵杏树、一方土坛、一位老师与一群学生。它提醒人们，孔庙的根不只是帝王祭典，更是“有教无类”的日常教学。杏树年年著花，也象征教化生生不息。
+          </div>
+        </div>
+      </article>
+
+      <!-- 碑林 -->
+      <article class="building reveal">
+        <div class="building-fig">
+          <figure class="photo-card">
+            <div class="photo-wrap"><img src="img/beilin.jpg" alt="孔庙碑林实景：历代石碑列立，螭首龟趺" loading="lazy"></div>
+            <figcaption><i>打卡 06</i><span>碑林 · 石上两千年</span></figcaption>
+          </figure>
+        </div>
+        <div class="building-text">
+          <span class="tag">庙内 · 石刻文献</span>
+          <h3>碑林</h3>
+          <div class="en">Stele Forest</div>
+          <p>孔庙内保存汉代以来历代碑刻1000多块，内容既有封建皇帝追谥、加封、祭祀孔子和修建孔庙的记录。庙内碑刻上至两汉、下迄民国，真草隶篆，各家书法具备；巨者逾丈，小者不盈尺。</p>
+          <p>唐、宋、金、元、明、清、民国所立石碑53座，碑文多是祭孔、修庙的记录，除汉字外，还有满文、蒙古文和八思巴文，是中国大型碑林之一。著名的汉代碑刻有史晨碑、乙瑛碑、孔庙碑、礼器碑、孔谦碑、孔君墓碑、孔彪碑、孔褒碑、谒孔庙残碑等17块，汉碑集中存数居全国首位。</p>
+          <p>魏晋南北朝碑刻有黄初碑、贾使君碑、张猛龙碑、李仲璇碑、夫子庙碑等。孔子故宅西侧四角黄瓦方亭中，立有乾隆御书《故宅井赞》碑；陈列室内还嵌有玉虹楼法帖石刻584块。</p>
+          <p>碑林的价值是复合的：对史学家，它是记录追谥、加封、修庙、祭孔的原始档案；对书法家，它是一条从汉隶到楷行草的演变链条；对普通人，它则是一部可以走近抚摸历史质感的石头之书。汉碑尤为珍贵，因汉代碑刻存世稀少，而孔庙一庙之内集中了十七块。</p>
+          <div class="chips">
+            <span>碑刻 <b>1000 余块</b></span><span>汉碑 <b>17 块</b></span><span>法帖石刻 <b>584 块</b></span>
+          </div>
+          <div class="terms">
+            <span class="terms-title">术语释义</span>
+            <div class="term"><b>碑首 · 碑额</b><span>碑的顶部称碑首，常雕螭龙、云纹；题写碑名的部分称碑额，字体多为篆书，故有“篆额”之称。</span></div>
+            <div class="term"><b>碑趺</b><span>承托碑身的底座，常见龟形，取神兽赑屃驮碑之意，寓意碑文沉重、传之久远。</span></div>
+            <div class="term"><b>汉碑 · 隶书</b><span>汉代碑刻是隶书成熟期的代表，字形扁平、波磔分明。《史晨碑》《乙瑛碑》《礼器碑》并称孔庙汉碑名品，是学习隶书的经典范本。</span></div>
+            <div class="term"><b>八思巴文</b><span>元代帝师八思巴奉旨创制的蒙古新字，曾用于官方文书。孔庙碑刻中出现八思巴文，是元代多民族政治与文化交融的直接物证。</span></div>
+            <div class="term"><b>法帖</b><span>把名家书法摹刻上石或木板，再拓印成册供人临习，称为法帖。玉虹楼法帖石刻584块，集历代名家书迹于一室。</span></div>
+            <div class="term"><b>碑刻</b><span>在石上刊刻文字、图案的统称。它比纸本文献更耐风雨，因此常被用来承载需要“传诸后世”的诏令、祭文与功德记录。</span></div>
+          </div>
+          <div class="meaning">
+            <b>建筑意义</b>
+            碑林让孔庙从“祭祀空间”扩展为“文献空间”。石碑以最耐久的材料保存最易散佚的文字，把两千年间的政治褒封、祭祀礼仪、修庙工程与书法风格压缩在同一院落。汉、满、蒙古、八思巴文并陈，也说明孔庙从来不只是汉族的圣地，而是多民族共同参与建构的文明坐标。
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 保护措施 ============ -->
+  <section class="section alt" id="protection">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="titles">
+          <span class="sec-num">肆</span>
+          <h2 class="sec-title">保护措施</h2>
+          <span class="sec-en">Preservation</span>
+        </div>
+        <p class="sec-lead">从“世界遗产”到古树名木，从单体碑刻到整体环境——保护的对象在扩展，守护的时间尺度也在拉长。</p>
+      </div>
+      <div class="protect-grid">
+        <article class="protect reveal">
+          <span class="mark">遗</span>
+          <span class="year">1994</span>
+          <h3>世界文化遗产</h3>
+          <p>1994年，曲阜孔庙、孔林、孔府以满足世界文化遗产评定标准的第一、四、五款而登录为世界文化遗产，成为全人类共同守护的文化瑰宝。</p>
+        </article>
+        <article class="protect reveal">
+          <span class="mark">雪</span>
+          <span class="year">2015</span>
+          <h3>古树严重损坏</h3>
+          <p>2015年11月25、26日的大雪，是57年来遇到的最强降雪。大雪对世界文化遗产孔庙的上百棵古树造成严重损坏，也促发了对古树名木更系统的保护。</p>
+        </article>
+        <article class="protect reveal">
+          <span class="mark">修</span>
+          <span class="year">2015 起</span>
+          <h3>保护与修复</h3>
+          <p>2015年，根据国家文物局批复的保护修复方案，曲阜市文物局按照分期分批的原则，对孔庙内石碑石刻逐步、稳妥开展保护修复。一期选取病害较轻、历史价值较低且具代表性的100块石碑进行修复；自2015年3月20日施工以来，已完成57块碑刻的保护修复任务。</p>
+        </article>
+        <article class="protect reveal">
+          <span class="mark">木</span>
+          <span class="year">2025</span>
+          <h3>协同保护</h3>
+          <p>2025年9月22日，国家文物局办公室、国家林草局办公室、住房城乡建设部办公厅联合公布第一批“国保单位·古树名木”协同保护名录，“曲阜孔庙、孔林和孔府·古树群”入选。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 作用价值 ============ -->
+  <section class="section" id="value">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="titles">
+          <span class="sec-num">伍</span>
+          <h2 class="sec-title">作用价值</h2>
+          <span class="sec-en">Significance</span>
+        </div>
+        <p class="sec-lead">孔庙不只是一组建筑。它是政治秩序的展台、教育的原点、文化的容器，也是一个民族关于“如何共同生活”的长期回答。</p>
+      </div>
+      <div class="value-grid">
+        <article class="value reveal">
+          <span class="num">01 / POLITICS</span>
+          <h3>政治意义</h3>
+          <p>孔庙是历代王朝尊孔崇儒、推行教化的国家礼制空间。祭孔大典以礼乐宣示“以德治国”的政治理想，通过仪式把伦理秩序转化为公共共识；不同政权相继尊孔修庙，也确认了中华文明在政治文化上的连续性。</p>
+        </article>
+        <article class="value reveal">
+          <span class="num">02 / EDUCATION</span>
+          <h3>教育意义</h3>
+          <p>“庙学合一”使孔庙与学宫相伴而生，既是祭祀场所，也是讲学、课士、藏书之地。它把“尊师重道”“修身立德”的理念空间化，对古代教育制度、科举文化与民间向学风气产生了深远影响。</p>
+        </article>
+        <article class="value reveal">
+          <span class="num">03 / CULTURE</span>
+          <h3>文化传承</h3>
+          <p>建筑、碑刻、匾联、乐舞、祭祀仪轨在孔庙中汇为一体，构成一部立体的礼乐文化典籍。书法碑刻尤称宝库，汉碑数量居全国之首，是研究经学、书法、典章制度的重要实物载体。</p>
+        </article>
+        <article class="value reveal">
+          <span class="num">04 / UNITY</span>
+          <h3>民族融合</h3>
+          <p>辽、金、元、清等少数民族政权皆尊孔修庙，孔庙由曲阜走向全国，并远播朝鲜、日本、越南等地。共同的孔子信仰与礼制实践，成为多民族文化交流、认同与融合的重要纽带。</p>
+        </article>
+        <article class="value reveal">
+          <span class="num">05 / SPIRIT</span>
+          <h3>精神遗产</h3>
+          <p>“仁者爱人”“克己复礼”“和而不同”“天下大同”——孔庙以空间与仪式承载这些价值，使抽象的思想获得可感、可游、可祭的形态，成为中华民族精神家园的重要象征。</p>
+        </article>
+        <article class="value reveal">
+          <span class="num">06 / HISTORY</span>
+          <h3>史学价值</h3>
+          <p>千余通碑刻记录了两千余年间的追谥、加封、祭祀与修庙活动，上至两汉、下迄民国，汉、满、蒙古、八思巴文并陈，是研究政治史、宗教礼制、宗族制度、建筑沿革与书法演变的珍贵第一手资料。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="f-brand">曲阜孔庙</div>
+      <p>天下第一庙 · 世界文化遗产 · 全国重点文物保护单位</p>
+    </div>
+    <div class="f-note">
+      <p>图文资料据公开资料整理重绘，仅作文化展示；示意图非严格测绘。</p>
+      <p>© 2026 曲阜孔庙文化专题</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var body = document.body;
+    var btn = document.getElementById('menuBtn');
+    var nav = document.getElementById('nav');
+
+    btn.addEventListener('click', function () {
+      var open = body.classList.toggle('nav-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? '收起导航' : '展开导航');
+    });
+
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        body.classList.remove('nav-open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    var items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      items.forEach(function (el) { io.observe(el); });
+    } else {
+      items.forEach(function (el) { el.classList.add('in'); });
+    }
+
+    })();
+</script>
+</body>
+</html>
